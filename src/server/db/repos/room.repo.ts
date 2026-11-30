@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, eq, gte, ilike, ne, sql } from "drizzle-orm";
+import { and, arrayContains, asc, eq, gte, ilike, ne, sql } from "drizzle-orm";
 import { db } from "@/server/db/client";
 import { rooms } from "@/server/db/schema";
 
@@ -14,7 +14,7 @@ export const roomRepo = {
     if (f.type) where.push(eq(rooms.type, f.type));
     if (f.capacity) where.push(gte(rooms.capacity, f.capacity));
     if (f.building) where.push(ilike(rooms.building, `%${escapeLike(f.building)}%`));
-    if (f.features?.length) where.push(sql`${rooms.features} @> ${f.features}::text[]`);
+    if (f.features?.length) where.push(arrayContains(rooms.features, f.features));
     return db.select().from(rooms).where(and(...where)).orderBy(asc(rooms.code));
   },
   async getById(id: string) {
