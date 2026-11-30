@@ -1,0 +1,22 @@
+name: Pending request digest
+
+on:
+  schedule:
+    - cron: "0 */4 * * *" # every 4 hours (UTC), 6 runs a day
+  workflow_dispatch: {} # manual "Run workflow" button for the demo
+
+permissions:
+  contents: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger digest
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl -fsS -X POST "$APP_URL/api/cron/pending-digest" \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            -H "Content-Type: application/json" --max-time 30

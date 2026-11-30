@@ -16,7 +16,10 @@ export function handler<Auth extends boolean>(
     try {
       await assertSameOrigin(req);
       const user = await getSession();
-      if (opts.auth && (!user || user.status !== "active")) throw new UnauthenticatedError();
+      if (opts.auth && (!user || user.status !== "active")) {
+        // Staff API must not reveal that it exists (SECURITY.md S6): anonymous callers get 404, not 401.
+        throw new URL(req.url).pathname.startsWith("/api/v1/admin") ? new NotFoundError() : new UnauthenticatedError();
+      }
       return await fn({ req, user: user as Auth extends true ? SessionUser : SessionUser | null, meta: await requestMeta() });
     } catch (e) {
       return toErrorResponse(e);
