@@ -17,6 +17,8 @@
   --accent: #2f6b4f;
   --accent-fg: #ffffff;
   --accent-soft: rgb(47 107 79 / 0.1);
+  /* Data marks: same hue as the accent, more chroma (validated: chroma floor + 3:1 on the surface). */
+  --chart: #178a55;
 
   --st-approved: #2e7d32;
   --st-pending: #a15c00;
@@ -47,6 +49,7 @@
   --accent: #5fb394;
   --accent-fg: #0c1a14;
   --accent-soft: rgb(95 179 148 / 0.14);
+  --chart: #3aa874;
 
   --st-approved: #4cc38a;
   --st-pending: #e0a030;
@@ -76,6 +79,7 @@
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
+  --color-chart: var(--chart);
   --color-approved: var(--st-approved);
   --color-pending: var(--st-pending);
   --color-rejected: var(--st-rejected);

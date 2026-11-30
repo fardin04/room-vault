@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 import type { NavSection } from "./nav";
+import { NAV_ICONS } from "./icons";
 
 export function SidebarNav({ sections, onNavigate }: { sections: NavSection[]; onNavigate?: () => void }) {
   const pathname = usePathname();
@@ -19,6 +20,7 @@ export function SidebarNav({ sections, onNavigate }: { sections: NavSection[]; o
           <ul className="flex flex-col gap-0.5">
             {section.items.map((item) => {
               const active = isActive(item.href);
+              const Icon = NAV_ICONS[item.icon];
               return (
                 <li key={item.href}>
                   <Link
@@ -32,7 +34,7 @@ export function SidebarNav({ sections, onNavigate }: { sections: NavSection[]; o
                         : "text-fg-2 hover:bg-raised/60 hover:text-fg",
                     )}
                   >
-                    <item.icon className="size-4 shrink-0 text-fg-3" strokeWidth={1.5} aria-hidden />
+                    <Icon className="size-4 shrink-0 text-fg-3" strokeWidth={1.5} aria-hidden />
                     {item.label}
                   </Link>
                 </li>

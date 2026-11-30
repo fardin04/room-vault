@@ -2,6 +2,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { staffNav } from "@/components/layout/nav";
 import { UserMenu } from "@/components/layout/user-menu";
 import { NotificationBell } from "@/components/layout/notification-bell";
+import { CommandMenu } from "@/components/layout/command-menu";
 import { LiveRefresh } from "@/components/realtime/live-refresh";
 import { requireStaff } from "@/server/auth/session";
 import { unreadCount } from "@/server/services/notification.service";
@@ -16,6 +17,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       home="/admin"
       topbarEnd={
         <>
+          <CommandMenu bookingBase="/admin/requests" pages={staffNav(u.role === "super_admin").flatMap((s) => s.items.map(({ href, label }) => ({ href, label })))} />
           <NotificationBell count={unread} href="/admin/notifications" />
           <UserMenu name={u.name} email={u.email} roleLabel={u.role === "super_admin" ? "Super Admin" : "Admin"} />
         </>

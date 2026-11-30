@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/misc";
+import Link from "next/link";
 import { StatTile } from "@/components/admin/stat-tile";
+import { TrendLine } from "@/components/admin/charts";
+import { cn } from "@/lib/utils";
 import { formatDate, formatTime } from "@/lib/format";
 import { requireStaff } from "@/server/auth/session";
 import { EVENT_TYPES, securityOverview } from "@/server/services/audit-security.service";
@@ -22,9 +25,17 @@ const LABEL: Record<string, string> = {
 const delta = (now: number, before: number) =>
   now === before ? "Same as the previous 24 h" : Math.abs(now - before) + (now > before ? " more" : " fewer") + " than the previous 24 h";
 
-export default async function SecurityPage() {
+export default async function SecurityPage({ searchParams }: PageProps<"/admin/security">) {
   const u = await requireStaff({ superOnly: true, path: "/admin/security" });
   const s = await securityOverview(u);
+  const sp = await searchParams;
+  const selected = EVENT_TYPES.find((t) => t === sp.type) ?? "login_failed";
+  // Last 7 Dhaka days, zero-filled, for the selected event type.
+  const days = Array.from({ length: 7 }, (_, i) => new Date(new Date().getTime() + 6 * 3600000 - (6 - i) * 86400000).toISOString().slice(0, 10));
+  const series = days.map((d) => ({
+    label: d.slice(8, 10) + "/" + d.slice(5, 7),
+    value: s.daily.filter((x) => x.day === d && x.type === selected).reduce((n, x) => n + x.n, 0),
+  }));
   return (
     <>
       <PageHeader title="Security" description="Last 24 hours. IP addresses are stored only as keyed hashes." />
@@ -33,6 +44,25 @@ export default async function SecurityPage() {
           <StatTile key={t} label={LABEL[t]} value={s.last24[t] ?? 0} change={delta(s.last24[t] ?? 0, s.prev24[t] ?? 0)} />
         ))}
       </div>
+      <section className="mt-10 rounded-card border border-hairline bg-surface p-5">
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+          <h2 className="text-base font-medium">{LABEL[selected]}, last 7 days</h2>
+          <div className="flex flex-wrap gap-1.5">
+            {EVENT_TYPES.map((t) => (
+              <Link
+                key={t}
+                href={"/admin/security?type=" + t}
+                aria-current={t === selected ? "true" : undefined}
+                className={cn("rounded-[12px] border px-2.5 py-0.5 text-xs", t === selected ? "border-accent bg-accent-soft font-medium" : "border-hairline text-fg-2 hover:text-fg")}
+              >
+                {LABEL[t]}
+              </Link>
+            ))}
+          </div>
+        </div>
+        <TrendLine data={series} unit="events" />
+      </section>
+
       <section className="mt-10">
         <h2 className="mb-3 text-base font-medium">Latest events</h2>
         <div className="overflow-x-auto rounded-card border border-hairline bg-surface">

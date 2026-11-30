@@ -1,0 +1,35 @@
+import {
+  BarChart3,
+  Building2,
+  CalendarDays,
+  ClipboardList,
+  DoorOpen,
+  FlaskConical,
+  Home,
+  Inbox,
+  ScrollText,
+  Settings,
+  ShieldAlert,
+  SlidersHorizontal,
+  Users,
+  UsersRound,
+  type LucideIcon,
+} from "lucide-react";
+import type { IconName } from "./nav";
+
+export const NAV_ICONS: Record<IconName, LucideIcon> = {
+  home: Home,
+  door: DoorOpen,
+  calendar: CalendarDays,
+  inbox: Inbox,
+  settings: Settings,
+  clipboard: ClipboardList,
+  building: Building2,
+  chart: BarChart3,
+  scroll: ScrollText,
+  users: Users,
+  clubs: UsersRound,
+  shield: ShieldAlert,
+  sliders: SlidersHorizontal,
+  flask: FlaskConical,
+};
