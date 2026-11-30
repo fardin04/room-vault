@@ -39,3 +39,17 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# project planning docs (local only, never pushed)
+AGENTS.md
+CLAUDE.md
+DESIGN.md
+ARCHITECTURE.md
+LOGIC.md
+SECURITY.md
+PHASE.md
+SERVICE_SETUP.md
+RoomVault-Documentation.pdf
+BACKEND.md
+
+!.env.example
