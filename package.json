@@ -11,7 +11,8 @@
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:seed": "tsx scripts/seed.ts"
+    "db:seed": "tsx --conditions=react-server scripts/seed.ts",
+    "admin:create": "tsx --conditions=react-server scripts/create-super-admin.ts"
   },
   "dependencies": {
     "@date-fns/tz": "^1.5.0",
