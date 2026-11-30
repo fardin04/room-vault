@@ -31,12 +31,20 @@ type ButtonProps = React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & { asChild?: boolean; loading?: boolean };
 
 export function Button({ className, variant, size, asChild, loading, disabled, children, ...props }: ButtonProps) {
-  const Comp = asChild ? Slot.Root : "button";
+  const cls = cn(buttonVariants({ variant, size }), className);
+  // Slot needs exactly one child, so asChild buttons (links) have no loading spinner.
+  if (asChild) {
+    return (
+      <Slot.Root className={cls} {...props}>
+        {children}
+      </Slot.Root>
+    );
+  }
   return (
-    <Comp className={cn(buttonVariants({ variant, size }), className)} disabled={disabled || loading} {...props}>
+    <button className={cls} disabled={disabled || loading} {...props}>
       {loading ? <Loader2 className="animate-spin" aria-hidden /> : null}
       {children}
-    </Comp>
+    </button>
   );
 }
 

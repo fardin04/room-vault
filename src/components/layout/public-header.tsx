@@ -18,7 +18,7 @@ export function PublicHeader() {
         </nav>
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
-          <Link href="/login" className="px-2 text-sm text-fg-2 transition-colors hover:text-fg">
+          <Link href="/login" className="hidden px-2 text-sm text-fg-2 transition-colors hover:text-fg sm:inline">
             Sign in
           </Link>
           <Button asChild size="sm">

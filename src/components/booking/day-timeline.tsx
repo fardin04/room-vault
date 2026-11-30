@@ -23,6 +23,9 @@ type Props = {
   showRowHeaders?: boolean;
   className?: string;
   trackProps?: (rowId: string) => React.HTMLAttributes<HTMLDivElement>;
+  /** Hours between labels; 2 suits narrow previews, 1 the full room page. */
+  labelStep?: 1 | 2;
+  showLegend?: boolean;
 };
 
 export function DayTimeline({
@@ -36,6 +39,8 @@ export function DayTimeline({
   showRowHeaders = true,
   className,
   trackProps,
+  labelStep = 2,
+  showLegend = true,
 }: Props) {
   const total = close - open;
   const at = (v: number) => `${((v - open) / total) * 100}%`;
@@ -43,6 +48,7 @@ export function DayTimeline({
 
   const hours: number[] = [];
   for (let m = Math.ceil(open / 60) * 60; m <= close; m += 60) hours.push(m);
+  const labels = hours.filter((h) => (h / 60) % labelStep === 0 && h > open && h < close);
   const quarters: number[] = [];
   for (let m = open + 15; m < close; m += 15) if (m % 60) quarters.push(m);
   const showNow = now !== undefined && now > open && now < close;
@@ -54,15 +60,8 @@ export function DayTimeline({
         <div className="flex">
           {showRowHeaders ? <div className="w-28 shrink-0" /> : null}
           <div className="relative h-5 flex-1">
-            {hours.map((h, i) => (
-              <span
-                key={h}
-                className={cn(
-                  "absolute font-mono text-xs leading-4 text-fg-3",
-                  i === 0 ? "" : i === hours.length - 1 ? "-translate-x-full" : "-translate-x-1/2",
-                )}
-                style={{ left: at(h) }}
-              >
+            {labels.map((h) => (
+              <span key={h} className="absolute -translate-x-1/2 font-mono text-xs leading-4 text-fg-3" style={{ left: at(h) }}>
                 {minuteLabel(h)}
               </span>
             ))}
@@ -117,7 +116,7 @@ export function DayTimeline({
                         b.status === "approved" ? "text-approved" : "text-pending",
                       )}
                     >
-                      {b.status === "approved" ? `Booked${b.label ? ` · ${b.label}` : ""}` : "Pending"}
+                      {b.status === "approved" ? (b.label ?? "Booked") : "Pending"}
                     </span>
                   </div>
                 ))}
@@ -168,6 +167,19 @@ export function DayTimeline({
               </li>
             ))}
           </ul>
+        ) : null}
+
+        {showLegend ? (
+          <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-fg-3">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-3 w-4 rounded-[3px] border-l-2 border-approved bg-approved/15" aria-hidden />
+              Booked
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="pattern-hatch h-3 w-4 rounded-[3px]" aria-hidden />
+              Pending, also holds the slot
+            </span>
+          </div>
         ) : null}
 
         <ul className="sr-only">
