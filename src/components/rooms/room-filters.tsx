@@ -2,7 +2,8 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, Label, NativeSelect } from "@/components/ui/input";
-import { FEATURE_LABEL, ROOM_FEATURES, type RoomSearch } from "@/lib/validation/booking";
+import { type RoomSearch } from "@/lib/validation/booking";
+import { FeaturePicker } from "./feature-picker";
 
 const TIMES = Array.from({ length: (22 - 7) * 4 + 1 }, (_, i) => {
   const m = 7 * 60 + i * 15;
@@ -52,14 +53,7 @@ export function RoomFilters({ q, dateKey }: { q: RoomSearch; dateKey: string }) 
         </div>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor="f-feat">Needs</Label>
-          <NativeSelect id="f-feat" name="features" defaultValue={q.features[0] ?? ""} className="w-40">
-            <option value="">Anything</option>
-            {ROOM_FEATURES.map((f) => (
-              <option key={f} value={f}>
-                {FEATURE_LABEL[f]}
-              </option>
-            ))}
-          </NativeSelect>
+          <FeaturePicker id="f-feat" initial={q.features} />
         </div>
         <Button type="submit">
           <Search aria-hidden />

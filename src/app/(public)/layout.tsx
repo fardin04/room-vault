@@ -6,7 +6,7 @@ export default async function PublicLayout({ children }: { children: React.React
   const u = await getSession();
   return (
     <div className="flex min-h-dvh flex-col">
-      <PublicHeader home={u ? (isStaffRole(u.role) ? "/admin" : "/dashboard") : undefined} />
+      <PublicHeader home={u && !isStaffRole(u.role) ? "/dashboard" : undefined} />
       <main className="flex-1">{children}</main>
       <PublicFooter />
     </div>

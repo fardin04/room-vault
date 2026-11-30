@@ -1,11 +1,14 @@
 "use client";
 
+import { useTransition } from "react";
 import Link from "next/link";
 import { DropdownMenu as M } from "radix-ui";
 import { LogOut, Settings, ShieldCheck } from "lucide-react";
 import { signOutAction } from "@/server/actions/account";
 
 export function UserMenu({ name, email, roleLabel, settingsHref }: { name: string; email: string; roleLabel: string; settingsHref?: string }) {
+  // A <form> inside the menu is unmounted as the menu closes, cancelling the submit; call the action directly.
+  const [signingOut, startSignOut] = useTransition();
   const initials = name
     .split(/\s+/)
     .slice(0, 2)
@@ -44,14 +47,14 @@ export function UserMenu({ name, email, roleLabel, settingsHref }: { name: strin
               <M.Separator className="my-1 h-px bg-hairline" />
             </>
           ) : null}
-          <form action={signOutAction}>
-            <M.Item asChild>
-              <button type="submit" className="flex h-8 w-full items-center gap-2 rounded-control px-3 text-sm outline-none data-[highlighted]:bg-raised">
-                <LogOut className="size-4 text-fg-3" strokeWidth={1.5} aria-hidden />
-                Sign out
-              </button>
-            </M.Item>
-          </form>
+          <M.Item
+            disabled={signingOut}
+            onSelect={() => startSignOut(() => signOutAction())}
+            className="flex h-8 w-full cursor-pointer items-center gap-2 rounded-control px-3 text-sm outline-none data-[disabled]:opacity-50 data-[highlighted]:bg-raised"
+          >
+            <LogOut className="size-4 text-fg-3" strokeWidth={1.5} aria-hidden />
+            {signingOut ? "Signing out…" : "Sign out"}
+          </M.Item>
         </M.Content>
       </M.Portal>
     </M.Root>

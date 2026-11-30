@@ -3,7 +3,7 @@ import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { Button } from "@/components/ui/button";
 
-/** `home` is set when someone is signed in: their dashboard (or /admin for staff). */
+/** `home` is the signed-in user's dashboard. Never set for staff: the public site must not point at the staff area. */
 export function PublicHeader({ home }: { home?: string }) {
   return (
     <header className="border-b border-hairline">
@@ -21,7 +21,7 @@ export function PublicHeader({ home }: { home?: string }) {
           <ThemeToggle />
           {home ? (
             <Button asChild size="sm" variant="secondary">
-              <Link href={home}>{home === "/admin" ? "Staff area" : "My dashboard"}</Link>
+              <Link href={home}>My dashboard</Link>
             </Button>
           ) : (
             <>
@@ -43,7 +43,7 @@ export function PublicFooter() {
   return (
     <footer className="border-t border-hairline">
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-8 text-[13px] text-fg-3 lg:px-8">
-        <span>RoomVault · Presidency University</span>
+        <span>© 2026 RoomVault · Team 404 Mafia · Presidency University · All rights reserved</span>
         <div className="flex gap-6">
           <Link href="/rooms" className="hover:text-fg">Rooms</Link>
           <Link href="/security" className="hover:text-fg">How we protect your data</Link>
