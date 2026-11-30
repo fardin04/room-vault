@@ -3,7 +3,8 @@ import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { Button } from "@/components/ui/button";
 
-export function PublicHeader() {
+/** `home` is set when someone is signed in: their dashboard (or /admin for staff). */
+export function PublicHeader({ home }: { home?: string }) {
   return (
     <header className="border-b border-hairline">
       <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-6 px-4 lg:px-8">
@@ -18,12 +19,20 @@ export function PublicHeader() {
         </nav>
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
-          <Link href="/login" className="hidden px-2 text-sm text-fg-2 transition-colors hover:text-fg sm:inline">
-            Sign in
-          </Link>
-          <Button asChild size="sm">
-            <Link href="/register">Create account</Link>
-          </Button>
+          {home ? (
+            <Button asChild size="sm" variant="secondary">
+              <Link href={home}>{home === "/admin" ? "Staff area" : "My dashboard"}</Link>
+            </Button>
+          ) : (
+            <>
+              <Link href="/login" className="hidden px-2 text-sm text-fg-2 transition-colors hover:text-fg sm:inline">
+                Sign in
+              </Link>
+              <Button asChild size="sm">
+                <Link href="/register">Create account</Link>
+              </Button>
+            </>
+          )}
         </div>
       </div>
     </header>
