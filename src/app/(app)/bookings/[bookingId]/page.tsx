@@ -8,6 +8,7 @@ import { StatusPill, type BookingStatus } from "@/components/ui/status-pill";
 import { formatDate, formatRange, formatTime } from "@/lib/format";
 import { PURPOSE_LABEL } from "@/lib/validation/booking";
 import { googleCalendarUrl } from "@/lib/calendar-link";
+import { appUrl } from "@/env";
 import { requireUser } from "@/server/auth/session";
 import { NotFoundError } from "@/server/errors";
 import { getDetail } from "@/server/services/booking.service";
@@ -45,7 +46,7 @@ export default async function BookingDetailPage({ params, searchParams }: PagePr
     start: b.startAt,
     end: b.endAt,
     location: d.room.code + " " + d.room.name + ", " + d.room.building,
-    link: (process.env.NEXT_PUBLIC_APP_URL ?? "") + "/bookings/" + b.id,
+    link: `${appUrl}/bookings/${b.id}`,
   });
   const calendarButtons = live ? (
     <>
