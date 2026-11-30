@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CheckCircle2, MoveRight } from "lucide-react";
+import { CalendarPlus, CheckCircle2, Download, MoveRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RoomPlate } from "@/components/ui/room-plate";
 import { StatusPill, type BookingStatus } from "@/components/ui/status-pill";
 import { formatDate, formatRange, formatTime } from "@/lib/format";
 import { PURPOSE_LABEL } from "@/lib/validation/booking";
+import { googleCalendarUrl } from "@/lib/calendar-link";
 import { requireUser } from "@/server/auth/session";
 import { NotFoundError } from "@/server/errors";
 import { getDetail } from "@/server/services/booking.service";
@@ -37,6 +38,31 @@ export default async function BookingDetailPage({ params, searchParams }: PagePr
     throw e;
   }
   const b = d.booking;
+  const live = b.status === "pending" || b.status === "approved";
+  const gcal = googleCalendarUrl({
+    title: b.title,
+    code: b.code,
+    start: b.startAt,
+    end: b.endAt,
+    location: d.room.code + " " + d.room.name + ", " + d.room.building,
+    link: (process.env.NEXT_PUBLIC_APP_URL ?? "") + "/bookings/" + b.id,
+  });
+  const calendarButtons = live ? (
+    <>
+      <Button asChild variant="secondary">
+        <a href={gcal} target="_blank" rel="noopener noreferrer">
+          <CalendarPlus aria-hidden />
+          Add to Google Calendar
+        </a>
+      </Button>
+      <Button asChild variant="secondary">
+        <a href={"/api/v1/bookings/" + b.id + "/ics"} download>
+          <Download aria-hidden />
+          Download .ics
+        </a>
+      </Button>
+    </>
+  ) : null;
 
   return (
     <div className="max-w-3xl">
@@ -48,10 +74,16 @@ export default async function BookingDetailPage({ params, searchParams }: PagePr
         <section className="mt-6 rounded-panel border border-hairline bg-surface p-6">
           <p className="flex items-center gap-2 text-sm text-approved">
             <CheckCircle2 className="size-4" aria-hidden />
-            Request sent. Staff will approve or reject it
+            {sp.series ? `Weekly series sent: ${sp.series} weeks. Staff will approve or reject them` : "Request sent. Staff will approve or reject it"}
           </p>
           <p className="mt-4 font-mono text-[28px] leading-8 tracking-wide">{b.code}</p>
           <p className="mt-1 text-[13px] text-fg-2">Your booking code. Quote it if you contact the office</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            {calendarButtons}
+            <Button asChild variant="ghost">
+              <Link href="/bookings">View all bookings</Link>
+            </Button>
+          </div>
         </section>
       ) : null}
       {sp.moved === "1" ? (
@@ -90,8 +122,9 @@ export default async function BookingDetailPage({ params, searchParams }: PagePr
         ))}
       </dl>
 
-      {d.canCancel || d.canReschedule ? (
+      {d.canCancel || d.canReschedule || live ? (
         <div className="mt-6 flex flex-wrap gap-3">
+          {sp.created !== "1" ? calendarButtons : null}
           {d.canReschedule ? (
             <Button asChild variant="secondary">
               <Link href={`/bookings/${b.id}/reschedule`}>Reschedule</Link>

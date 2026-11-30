@@ -4,6 +4,7 @@ import { useActionState, useCallback, useState } from "react";
 import { Field, Input, NativeSelect, Textarea } from "@/components/ui/input";
 import { FormMessage, SubmitButton, errProps } from "@/components/auth/form-bits";
 import { SlotPicker, type PickerRoom, type SlotStatus } from "@/components/booking/slot-picker";
+import { RecurringOption } from "@/components/booking/recurring-option";
 import type { TimelineBlock } from "@/components/booking/day-timeline";
 import type { ConflictDto, AlternativesDto } from "@/components/booking/panels";
 import type { Policy } from "@/lib/policy/config";
@@ -76,6 +77,9 @@ export function BookingForm(props: {
             />
           </Field>
         </div>
+        {props.policy.recurringWeeks[props.actor.role] ? (
+          <RecurringOption roomId={props.room.id} startIso={slot?.startIso} endIso={slot?.endIso} attendees={attendees} maxWeeks={props.policy.recurringWeeks[props.actor.role]} />
+        ) : null}
         <Field id="description" label="Details (optional)" error={f.description}>
           <Textarea id="description" name="description" maxLength={1000} defaultValue={state.values?.description} {...errProps("description", f.description)} />
         </Field>
