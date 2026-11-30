@@ -2,6 +2,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { staffNav } from "@/components/layout/nav";
 import { UserMenu } from "@/components/layout/user-menu";
 import { NotificationBell } from "@/components/layout/notification-bell";
+import { LiveRefresh } from "@/components/realtime/live-refresh";
 import { requireStaff } from "@/server/auth/session";
 import { unreadCount } from "@/server/services/notification.service";
 
@@ -20,6 +21,13 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         </>
       }
     >
+      <LiveRefresh
+        subs={[
+          { channel: "private-staff", events: { "request.new": "New booking request", "request.decided": null } },
+          { channel: `private-user-${u.id}`, events: { "notification.new": null } },
+          ...(u.role === "super_admin" ? [{ channel: "private-staff-security", events: { "security.event": null } }] : []),
+        ]}
+      />
       {children}
     </AppShell>
   );

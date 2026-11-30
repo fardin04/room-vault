@@ -2,6 +2,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { USER_NAV } from "@/components/layout/nav";
 import { UserMenu } from "@/components/layout/user-menu";
 import { NotificationBell } from "@/components/layout/notification-bell";
+import { LiveRefresh } from "@/components/realtime/live-refresh";
 import { requireUser } from "@/server/auth/session";
 import { unreadCount } from "@/server/services/notification.service";
 
@@ -21,6 +22,9 @@ export default async function SignedInLayout({ children }: { children: React.Rea
         </>
       }
     >
+      <LiveRefresh
+        subs={[{ channel: `private-user-${u.id}`, events: { "notification.new": "You have a new notification", "booking.updated": null } }]}
+      />
       {children}
     </AppShell>
   );

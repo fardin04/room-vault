@@ -7,6 +7,7 @@ import { RoomTypeLabel } from "@/components/ui/misc";
 import { RoomPlate } from "@/components/ui/room-plate";
 import { StatusPill } from "@/components/ui/status-pill";
 import { DayTimeline } from "@/components/booking/day-timeline";
+import { LiveRefresh } from "@/components/realtime/live-refresh";
 import { hhmmToMinutes, toTimelineBlocks } from "@/components/booking/blocks";
 import { formatDate, formatRange, minuteOfDay } from "@/lib/format";
 import { FEATURE_LABEL, isoDateKey } from "@/lib/validation/booking";
@@ -35,6 +36,7 @@ export default async function RoomPage({ params, searchParams }: PageProps<"/roo
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-10 lg:px-8">
+      <LiveRefresh subs={[{ channel: `room-${room.id}`, events: { "availability.changed": null } }]} />
       <Link href={`/rooms?date=${dateKey}`} className="text-[13px] text-fg-2 underline-offset-4 hover:text-fg hover:underline">
         All rooms
       </Link>

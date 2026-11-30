@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RoomPlate } from "@/components/ui/room-plate";
+import { LiveRefresh } from "@/components/realtime/live-refresh";
 import { toTimelineBlocks } from "@/components/booking/blocks";
 import { isoDateKey } from "@/lib/validation/booking";
 import { requireUser } from "@/server/auth/session";
@@ -36,6 +37,7 @@ export default async function BookRoomPage({ params, searchParams }: PageProps<"
 
   return (
     <div className="mx-auto max-w-[1100px] px-4 py-10 lg:px-8">
+      <LiveRefresh subs={[{ channel: `room-${data.room.id}`, events: { "availability.changed": "This room's timeline just changed" } }]} />
       <Link href={`/rooms/${data.room.id}?date=${dateKey}`} className="text-[13px] text-fg-2 underline-offset-4 hover:text-fg hover:underline">
         Back to room
       </Link>
