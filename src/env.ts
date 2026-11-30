@@ -54,6 +54,10 @@ const schema = z.object({
   PUSHER_CLUSTER: z.string().default("ap1"),
   NEXT_PUBLIC_PUSHER_KEY: optional,
   NEXT_PUBLIC_PUSHER_CLUSTER: z.string().default("ap1"),
+
+  // Extension: AI slot advisor (Google AI Studio free tier). Without a key the advisor uses its template.
+  GEMINI_API_KEY: optional,
+  GEMINI_MODEL: z.string().regex(/^[a-z0-9.-]+$/).default("gemini-3.1-flash-lite"),
 });
 
 // An empty `KEY=` line in an env file means "not set".

@@ -16,6 +16,7 @@ export const LIMITS = {
   availability: { max: 60, windowSec: 60 },
   adminDecision: { max: 60, windowSec: 60 },
   api: { max: 120, windowSec: 60 },
+  aiAdvisor: { max: 6, windowSec: 60 },
 } as const;
 export type LimitName = keyof typeof LIMITS;
 
