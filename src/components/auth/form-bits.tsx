@@ -4,10 +4,10 @@ import { useFormStatus } from "react-dom";
 import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export function SubmitButton({ children, className }: { children: React.ReactNode; className?: string }) {
+export function SubmitButton({ children, className, disabled }: { children: React.ReactNode; className?: string; disabled?: boolean }) {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" loading={pending} className={className}>
+    <Button type="submit" loading={pending} disabled={disabled} className={className}>
       {children}
     </Button>
   );

@@ -26,6 +26,8 @@ type Props = {
   /** Hours between labels; 2 suits narrow previews, 1 the full room page. */
   labelStep?: 1 | 2;
   showLegend?: boolean;
+  /** The booking's current time, shown dashed while rescheduling. */
+  ghost?: { start: number; end: number };
 };
 
 export function DayTimeline({
@@ -41,6 +43,7 @@ export function DayTimeline({
   trackProps,
   labelStep = 2,
   showLegend = true,
+  ghost,
 }: Props) {
   const total = close - open;
   const at = (v: number) => `${((v - open) / total) * 100}%`;
@@ -120,6 +123,12 @@ export function DayTimeline({
                     </span>
                   </div>
                 ))}
+
+                {i === 0 && ghost ? (
+                  <div className="absolute inset-y-1 rounded-[6px] border-2 border-dashed border-fg-3 px-2 py-1" style={span(ghost.start, ghost.end)}>
+                    <span className="block truncate text-xs text-fg-2">Current time</span>
+                  </div>
+                ) : null}
 
                 {i === 0 && selection ? (
                   <>
