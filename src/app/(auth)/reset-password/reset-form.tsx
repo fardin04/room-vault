@@ -1,11 +1,12 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { Field, Input, Label } from "@/components/ui/input";
+import { Field, Label } from "@/components/ui/input";
 import { FormMessage, SubmitButton, errProps } from "@/components/auth/form-bits";
 import { OtpInput } from "@/components/auth/otp-input";
 import { PasswordMeter } from "@/components/auth/password-meter";
 import { resetPasswordAction } from "@/server/actions/auth";
+import { PasswordInput } from "@/components/ui/password-input";
 
 export function ResetForm({ email }: { email: string }) {
   const [state, action] = useActionState(resetPasswordAction, {});
@@ -26,10 +27,9 @@ export function ResetForm({ email }: { email: string }) {
       </div>
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="password">New password</Label>
-        <Input
+        <PasswordInput
           id="password"
           name="password"
-          type="password"
           autoComplete="new-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
@@ -44,7 +44,7 @@ export function ResetForm({ email }: { email: string }) {
         )}
       </div>
       <Field id="confirmPassword" label="Confirm new password" error={f.confirmPassword}>
-        <Input id="confirmPassword" name="confirmPassword" type="password" autoComplete="new-password" {...errProps("confirmPassword", f.confirmPassword)} />
+        <PasswordInput id="confirmPassword" name="confirmPassword" autoComplete="new-password" {...errProps("confirmPassword", f.confirmPassword)} />
       </Field>
       <SubmitButton className="w-full">Change password</SubmitButton>
     </form>

@@ -7,6 +7,7 @@ import { PasswordMeter } from "@/components/auth/password-meter";
 import { Turnstile } from "@/components/auth/turnstile";
 import { CLUB_POSITIONS, rolesForEmail, type SelfRole } from "@/lib/validation/auth";
 import { registerAction } from "@/server/actions/auth";
+import { PasswordInput } from "@/components/ui/password-input";
 
 const ROLE_LABEL: Record<SelfRole, { label: string; hint: string }> = {
   student: { label: "Student", hint: "Book classrooms and labs" },
@@ -123,10 +124,9 @@ export function RegisterForm({ clubs }: { clubs: { id: string; name: string }[] 
 
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="password">Password</Label>
-        <Input
+        <PasswordInput
           id="password"
           name="password"
-          type="password"
           autoComplete="new-password"
           required
           value={password}
@@ -142,7 +142,7 @@ export function RegisterForm({ clubs }: { clubs: { id: string; name: string }[] 
         )}
       </div>
       <Field id="confirmPassword" label="Confirm password" error={f.confirmPassword}>
-        <Input id="confirmPassword" name="confirmPassword" type="password" autoComplete="new-password" required {...errProps("confirmPassword", f.confirmPassword)} />
+        <PasswordInput id="confirmPassword" name="confirmPassword" autoComplete="new-password" required {...errProps("confirmPassword", f.confirmPassword)} />
       </Field>
 
       <Turnstile />

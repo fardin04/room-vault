@@ -6,6 +6,7 @@ import { Field, Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { confirmTwoFactorAction, startTwoFactorAction, type SetupState } from "@/server/actions/account";
 import { FormMessage, SubmitButton, errProps } from "./form-bits";
+import { PasswordInput } from "@/components/ui/password-input";
 
 /** Password → QR code + backup codes (shown once) → first code turns 2FA on. */
 export function TwoFactorSetup({ returnTo }: { returnTo?: string }) {
@@ -18,7 +19,7 @@ export function TwoFactorSetup({ returnTo }: { returnTo?: string }) {
       <form action={startAction} className="flex flex-col gap-5" noValidate>
         <FormMessage error={start.error} />
         <Field id="password" label="Confirm your password" error={start.fields?.password}>
-          <Input id="password" name="password" type="password" autoComplete="current-password" {...errProps("password", start.fields?.password)} />
+          <PasswordInput id="password" name="password" autoComplete="current-password" {...errProps("password", start.fields?.password)} />
         </Field>
         <SubmitButton>Continue</SubmitButton>
       </form>

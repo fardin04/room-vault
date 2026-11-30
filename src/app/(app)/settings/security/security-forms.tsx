@@ -3,10 +3,11 @@
 import { useActionState } from "react";
 import { Monitor } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Field, Input } from "@/components/ui/input";
+import { Field } from "@/components/ui/input";
 import { FormMessage, SubmitButton, errProps } from "@/components/auth/form-bits";
 import { formatDate, formatTime } from "@/lib/format";
 import { disableTwoFactorAction, revokeOtherSessionsAction, revokeSessionAction } from "@/server/actions/account";
+import { PasswordInput } from "@/components/ui/password-input";
 
 export function DisableTwoFactorForm() {
   const [state, action] = useActionState(disableTwoFactorAction, {});
@@ -14,7 +15,7 @@ export function DisableTwoFactorForm() {
     <form action={action} className="flex max-w-[400px] flex-col gap-4" noValidate>
       <FormMessage error={state.error} message={state.message} />
       <Field id="disable-password" label="Password" error={state.fields?.password}>
-        <Input id="disable-password" name="password" type="password" autoComplete="current-password" {...errProps("disable-password", state.fields?.password)} />
+        <PasswordInput id="disable-password" name="password" autoComplete="current-password" {...errProps("disable-password", state.fields?.password)} />
       </Field>
       <Button type="submit" variant="destructive" className="self-start">
         Turn off two-step sign-in
