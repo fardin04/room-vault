@@ -1,41 +1,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { DayTimeline, type TimelineRow } from "@/components/booking/day-timeline";
+import { DayTimeline } from "@/components/booking/day-timeline";
+import { toTimelineBlocks } from "@/components/booking/blocks";
+import { formatDate, minuteOfDay } from "@/lib/format";
+import { searchRooms, todayKey } from "@/server/services/room.service";
 
-// shortcut: static example day; replaced by live availability for today in Phase 3.
-const EXAMPLE_ROWS: TimelineRow[] = [
-  {
-    id: "cr-401",
-    code: "CR-401",
-    blocks: [
-      { start: 9 * 60, end: 10 * 60 + 30, status: "approved", label: "Class" },
-      { start: 14 * 60, end: 16 * 60, status: "approved", label: "Club event" },
-    ],
-  },
-  {
-    id: "lab-1",
-    code: "LAB-1",
-    blocks: [
-      { start: 8 * 60, end: 11 * 60, status: "approved", label: "Lab session" },
-      { start: 15 * 60, end: 16 * 60 + 30, status: "pending" },
-    ],
-  },
-  {
-    id: "sr-a",
-    code: "SR-A",
-    blocks: [{ start: 10 * 60, end: 13 * 60, status: "approved", label: "Seminar" }],
-  },
-  {
-    id: "cr-302",
-    code: "CR-302",
-    blocks: [
-      { start: 11 * 60, end: 12 * 60, status: "pending" },
-      { start: 17 * 60, end: 19 * 60, status: "approved", label: "Workshop" },
-    ],
-  },
-  { id: "lab-net", code: "LAB-NET", blocks: [{ start: 13 * 60, end: 15 * 60, status: "approved", label: "Lab session" }] },
-];
+const PREVIEW_CODES = ["CR-401", "LAB-1", "SR-A", "CR-302", "LAB-NET"];
 
 const STEPS = [
   "Find a room by type, size, date and time. Booked and pending times are shown on each room's day",
@@ -51,7 +22,14 @@ const PROTECTIONS = [
   "Every approval, rejection and change is written to a tamper-evident audit log",
 ];
 
-export default function LandingPage() {
+export default async function LandingPage() {
+  // Live preview: today's real availability for a few rooms (generic labels only).
+  const { dateKey, rooms } = await searchRooms({ features: [], building: undefined });
+  const now = new Date();
+  const busyNow = (r: (typeof rooms)[number]) => r.blocks.some((b) => new Date(b.start) <= now && now < new Date(b.end));
+  const preview = [...PREVIEW_CODES.flatMap((c) => rooms.filter((r) => r.code === c)), ...rooms.filter((r) => !PREVIEW_CODES.includes(r.code))].slice(0, 5);
+  const dayStart = new Date(`${dateKey}T00:00:00+06:00`).toISOString();
+  const freeNow = rooms.filter((r) => !busyNow(r)).length;
   return (
     <>
       <section className="mx-auto grid max-w-[1440px] items-center gap-12 px-4 py-16 lg:grid-cols-12 lg:px-8 lg:py-24">
@@ -79,10 +57,15 @@ export default function LandingPage() {
         <div className="min-w-0 lg:col-span-7">
           <div className="rounded-panel border border-hairline bg-bg-deep p-4 sm:p-6">
             <div className="mb-4 flex items-baseline justify-between gap-4">
-              <p className="text-sm font-medium">Wed, 3 Dec 2026</p>
-              <p className="font-mono text-xs text-fg-3">Example day · 5 rooms</p>
+              <p className="text-sm font-medium">Today, live · {formatDate(now)}</p>
+              <p className="font-mono text-xs text-fg-3">
+                {freeNow} of {rooms.length} rooms free now
+              </p>
             </div>
-            <DayTimeline rows={EXAMPLE_ROWS} now={12 * 60 + 40} />
+            <DayTimeline
+              rows={preview.map((r) => ({ id: r.id, code: r.code, blocks: toTimelineBlocks(r.blocks, dayStart) }))}
+              now={dateKey === todayKey() ? minuteOfDay(now) : undefined}
+            />
           </div>
         </div>
       </section>
