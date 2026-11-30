@@ -1,3 +1,4 @@
+import "server-only";
 // Pure audit-chain maths (LOGIC.md §14), kept free of env/DB so it can be unit-tested.
 // hash = HMAC-SHA256(key, prev_hash || canonical_json(entry)). seq is not hashed; order is carried by prev_hash.
 import { createHmac } from "node:crypto";

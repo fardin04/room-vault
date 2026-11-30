@@ -34,7 +34,15 @@ export async function sendEmail(to: string, email: Email, priority: EmailPriorit
     const { error } = await resend.emails.send({ from, to, subject: email.subject, text: email.text, html: email.html });
     if (error) throw new Error(`Email send failed: ${error.name}`);
   } else if (gmail) {
-    await gmail.sendMail({ from, to, subject: email.subject, text: email.text, html: email.html });
+    try {
+      await gmail.sendMail({ from, to, subject: email.subject, text: email.text, html: email.html });
+    } catch (e) {
+      // Off Vercel a rejected SMTP login must not block local testing; print like the no-provider case.
+      if (process.env.VERCEL) throw e;
+      console.warn(`[dev email] SMTP failed (${e instanceof Error ? e.message.split("\n")[0] : "error"}); printing instead`);
+      console.info(`[dev email] to=${to} subject="${email.subject}"\n${email.text}`);
+      return true;
+    }
   }
   await kv.incr(counterKey, 48 * 60 * 60);
   return true;

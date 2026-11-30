@@ -5,7 +5,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { emailOTP } from "better-auth/plugins/email-otp";
 import { twoFactor } from "better-auth/plugins/two-factor";
-import { appOrigins, env } from "@/env";
+import { appOrigins, appUrl, env } from "@/env";
 import { db } from "@/server/db/client";
 import { account, session, twoFactor as twoFactorTable, user, verification } from "@/server/db/schema";
 import { sendEmail } from "@/server/notify/email";
@@ -17,7 +17,7 @@ import { hashPassword, verifyPassword } from "./password";
 // so validation, Turnstile, rate limits, lockout, the staff gate and audit all run in our code first.
 export const auth = betterAuth({
   appName: "RoomVault",
-  baseURL: env.BETTER_AUTH_URL ?? env.NEXT_PUBLIC_APP_URL,
+  baseURL: appUrl,
   secret: env.BETTER_AUTH_SECRET,
   trustedOrigins: appOrigins,
   database: drizzleAdapter(db, {

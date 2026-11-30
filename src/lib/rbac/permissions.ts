@@ -8,6 +8,7 @@ const SUPER: readonly Role[] = ["super_admin"];
 
 export const PERMISSIONS = {
   "room.read": ALL,
+  "notification.read": ALL,
   "booking.create": ALL,
   "booking.approve": STAFF,
   "booking.revoke": STAFF,

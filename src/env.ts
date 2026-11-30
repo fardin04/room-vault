@@ -11,7 +11,9 @@ const schema = z.object({
   // Phase 1
   DATABASE_URL: z.url(),
   DATABASE_URL_UNPOOLED: z.url().optional(),
-  NEXT_PUBLIC_APP_URL: z.url(),
+  // Both URLs live in the env file; the app picks one by where it runs (see appUrl below).
+  APP_URL_LOCAL: z.url().default("http://localhost:3000"),
+  APP_URL_PRODUCTION: z.url().default("https://room-vault.vercel.app"),
   TZ_APP: z.literal("Asia/Dhaka").default("Asia/Dhaka"),
   ENCRYPTION_KEYS: z
     .string()
@@ -32,7 +34,6 @@ const schema = z.object({
 
   // Phase 2 (auth secret required; the rest are required in production, checked where they are used)
   BETTER_AUTH_SECRET: z.string().min(32),
-  BETTER_AUTH_URL: z.url().optional(),
   UPSTASH_REDIS_REST_URL: z.url().optional(),
   UPSTASH_REDIS_REST_TOKEN: optional,
   EMAIL_PROVIDER: z.enum(["resend", "gmail"]).default("gmail"),
@@ -68,13 +69,16 @@ if (!parsed.data.ENCRYPTION_KEYS[parsed.data.ENCRYPTION_ACTIVE_KEY]) {
 
 export const env = parsed.data;
 
+/** The app's own base URL: the production domain on Vercel, localhost everywhere else. No manual switching. */
+export const appUrl = new URL(process.env.VERCEL ? env.APP_URL_PRODUCTION : env.APP_URL_LOCAL).origin;
+
 /**
- * Origins allowed for sign-in and state-changing requests: the production domain plus localhost while
- * developing, so the same .env works on https://room-vault.vercel.app and on http://localhost:3000.
+ * Origins allowed for sign-in and state-changing requests: the chosen app URL, plus localhost when not on
+ * Vercel and the deployment's own URL on Vercel preview builds.
  */
 export const appOrigins: string[] = [
   ...new Set(
-    [env.NEXT_PUBLIC_APP_URL, env.BETTER_AUTH_URL, ...(env.NODE_ENV === "development" || !process.env.VERCEL ? ["http://localhost:3000"] : [])]
+    [appUrl, process.env.VERCEL ? null : env.APP_URL_LOCAL, process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null]
       .filter((u): u is string => Boolean(u))
       .map((u) => new URL(u).origin),
   ),

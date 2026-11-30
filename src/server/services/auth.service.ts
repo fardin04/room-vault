@@ -1,7 +1,7 @@
 import "server-only";
 import { APIError } from "better-auth/api";
 import { isPasswordCompromised } from "better-auth/plugins/haveibeenpwned";
-import { env } from "@/env";
+import { appUrl } from "@/env";
 import { auth } from "@/server/auth/auth";
 import { burnPasswordCheck } from "@/server/auth/password";
 import { isValidGateKey } from "@/server/auth/gate";
@@ -106,7 +106,7 @@ async function onFailedPassword(email: string, meta: Meta, path: string, userId?
     await logSecurityEvent("account_locked", { ip: meta.ip, email, path });
     if (userId) {
       await auditStandalone(null, "auth.account_locked", { targetType: "user", targetId: userId, ip: meta.ip });
-      await sendEmail(email, accountLockedEmail(env.NEXT_PUBLIC_APP_URL, 15), "P0");
+      await sendEmail(email, accountLockedEmail(appUrl, 15), "P0");
     }
   }
 }

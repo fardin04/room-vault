@@ -3,7 +3,7 @@ const k = (c: string) => Buffer.alloc(32, c).toString("base64");
 
 Object.assign(process.env, {
   DATABASE_URL: "postgresql://test:test@localhost:5432/test",
-  NEXT_PUBLIC_APP_URL: "http://localhost:3000",
+  APP_URL_LOCAL: "http://localhost:3000",
   ENCRYPTION_KEYS: JSON.stringify({ v1: k("a"), v2: k("b") }),
   ENCRYPTION_ACTIVE_KEY: "v2",
   BLIND_INDEX_KEY: k("c"),
