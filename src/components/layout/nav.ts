@@ -14,7 +14,8 @@ export type IconName =
   | "clubs"
   | "shield"
   | "sliders"
-  | "flask";
+  | "flask"
+  | "bulb";
 
 export type NavItem = { href: string; label: string; icon: IconName };
 export type NavSection = { label?: string; items: NavItem[] };
@@ -40,6 +41,7 @@ export function staffNav(isSuper: boolean): NavSection[] {
         { href: "/admin/bookings", label: "Calendar", icon: "calendar" },
         { href: "/admin/rooms", label: "Rooms", icon: "building" },
         { href: "/admin/analytics", label: "Analytics", icon: "chart" },
+        { href: "/admin/ai", label: "AI advisor", icon: "bulb" },
         { href: "/admin/audit", label: "Audit log", icon: "scroll" },
       ],
     },

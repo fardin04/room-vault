@@ -7,6 +7,7 @@ import {
   FlaskConical,
   Home,
   Inbox,
+  Lightbulb,
   ScrollText,
   Settings,
   ShieldAlert,
@@ -32,4 +33,5 @@ export const NAV_ICONS: Record<IconName, LucideIcon> = {
   shield: ShieldAlert,
   sliders: SlidersHorizontal,
   flask: FlaskConical,
+  bulb: Lightbulb,
 };

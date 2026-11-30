@@ -8,6 +8,7 @@ import { StatusPill } from "@/components/ui/status-pill";
 import { DayTimeline } from "@/components/booking/day-timeline";
 import { DecisionControls, RevokeDialog } from "@/components/admin/decision-controls";
 import { ClubVerifyButton, AdminRescheduleForm } from "@/components/admin/request-tools";
+import { AiAdvisor } from "@/components/admin/ai-advisor";
 import { formatDate, formatRange, formatTime, minuteOfDay } from "@/lib/format";
 import { PURPOSE_LABEL } from "@/lib/validation/booking";
 import { requireStaff } from "@/server/auth/session";
@@ -88,6 +89,14 @@ export default async function AdminRequestDetailPage({ params }: PageProps<"/adm
               </div>
             ))}
           </dl>
+
+          {(b.status === "pending" || b.status === "approved") && minsLeft > 0 ? (
+            <section>
+              <h2 className="mb-1 text-base font-medium">Campus presence advice</h2>
+              <p className="mb-4 text-[13px] text-fg-2">Optional. Run it when you want to suggest a time with more students on campus; contact the requester yourself.</p>
+              <AiAdvisor bookingId={b.id} />
+            </section>
+          ) : null}
 
           {b.status === "pending" || b.status === "approved" ? (
             <section>
