@@ -1,16 +1,24 @@
 import { AppShell } from "@/components/layout/app-shell";
 import { staffNav } from "@/components/layout/nav";
 import { UserMenu } from "@/components/layout/user-menu";
+import { NotificationBell } from "@/components/layout/notification-bell";
 import { requireStaff } from "@/server/auth/session";
+import { unreadCount } from "@/server/services/notification.service";
 
 // Every /admin page returns the normal 404 to anyone who is not active staff with 2FA (SECURITY.md S5, S6).
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const u = await requireStaff();
+  const unread = await unreadCount(u);
   return (
     <AppShell
       sections={staffNav(u.role === "super_admin")}
       home="/admin"
-      topbarEnd={<UserMenu name={u.name} email={u.email} roleLabel={u.role === "super_admin" ? "Super Admin" : "Admin"} />}
+      topbarEnd={
+        <>
+          <NotificationBell count={unread} href="/admin/notifications" />
+          <UserMenu name={u.name} email={u.email} roleLabel={u.role === "super_admin" ? "Super Admin" : "Admin"} />
+        </>
+      }
     >
       {children}
     </AppShell>
