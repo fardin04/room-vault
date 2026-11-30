@@ -53,3 +53,4 @@ RoomVault-Documentation.pdf
 BACKEND.md
 
 !.env.example
+.claude/

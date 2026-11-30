@@ -1,26 +1,157 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tokens: see DESIGN.md. Graphite neutrals, one chalkboard-green accent. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #fafafa;
+  --bg-deep: #f4f4f5;
+  --surface: #ffffff;
+  --surface-raised: #f4f4f5;
+  --hairline: rgb(23 23 23 / 0.08);
+  --hairline-strong: rgb(23 23 23 / 0.16);
+  --text: #171717;
+  --text-2: #525252;
+  --text-3: #737373;
+
+  --accent: #2f6b4f;
+  --accent-fg: #ffffff;
+  --accent-soft: rgb(47 107 79 / 0.1);
+
+  --st-approved: #2e7d32;
+  --st-pending: #a15c00;
+  --st-rejected: #dc2626;
+  --st-cancelled: #737373;
+  --st-revoked: #8a4b12;
+  --st-expired: #737373;
+  --st-completed: #525252;
+  --st-conflict: #dc2626;
+  --st-blocked: #737373;
+
+  --shadow-float: 0 8px 24px rgb(0 0 0 / 0.06);
+  --shadow-small: 0 1px 2px rgb(0 0 0 / 0.05);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #141415;
+  --bg-deep: #0f0f10;
+  --surface: #19191b;
+  --surface-raised: #232325;
+  --hairline: rgb(237 237 237 / 0.08);
+  --hairline-strong: rgb(237 237 237 / 0.16);
+  --text: #ededed;
+  --text-2: #a1a1a6;
+  --text-3: #85858b;
+
+  --accent: #5fb394;
+  --accent-fg: #0c1a14;
+  --accent-soft: rgb(95 179 148 / 0.14);
+
+  --st-approved: #4cc38a;
+  --st-pending: #e0a030;
+  --st-rejected: #e5484d;
+  --st-cancelled: #85858b;
+  --st-revoked: #c98a4b;
+  --st-expired: #85858b;
+  --st-completed: #a1a1a6;
+  --st-conflict: #e5484d;
+  --st-blocked: #85858b;
+
+  --shadow-float: 0 8px 24px rgb(0 0 0 / 0.5);
+  --shadow-small: none;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-surface: var(--surface);
+  --color-raised: var(--surface-raised);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-fg: var(--text);
+  --color-fg-2: var(--text-2);
+  --color-fg-3: var(--text-3);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-approved: var(--st-approved);
+  --color-pending: var(--st-pending);
+  --color-rejected: var(--st-rejected);
+  --color-cancelled: var(--st-cancelled);
+  --color-revoked: var(--st-revoked);
+  --color-expired: var(--st-expired);
+  --color-completed: var(--st-completed);
+  --color-conflict: var(--st-conflict);
+  --color-blocked: var(--st-blocked);
+
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --radius-plate: 4px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+
+  --shadow-float: var(--shadow-float);
+  --shadow-small: var(--shadow-small);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    border-color: var(--hairline);
+  }
+  html {
+    background: var(--bg);
+    color: var(--text);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 22px;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .tabular,
+  .font-mono {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Timeline patterns: one hue at two opacities, a pattern rather than a gradient. */
+@utility pattern-hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--st-pending) 28%, transparent) 0 4px,
+    color-mix(in srgb, var(--st-pending) 10%, transparent) 4px 8px
+  );
+}
+@utility pattern-conflict {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--st-conflict) 45%, transparent) 0 3px,
+    transparent 3px 7px
+  );
+}
+@utility pattern-dotted {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--st-blocked) 45%, transparent) 1px,
+    transparent 1.2px
+  );
+  background-size: 6px 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
 }

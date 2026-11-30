@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
@@ -71,5 +71,6 @@
   },
   "engines": {
     "node": ">=20.9"
-  }
+  },
+  "packageManager": "pnpm@12.23.0"
 }
